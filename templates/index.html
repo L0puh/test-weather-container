@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Текущая температура</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .weather-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .temperature {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+        }
+        .city {
+            color: #666;
+            font-size: 1.5rem;
+        }
+        .time {
+            color: #888;
+            margin-top: 10px;
+        }
+        .error {
+            color: #ff4444;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="weather-card">
+        <h1>🌤️ Текущая погода</h1>
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% else %}
+            <div class="temperature">{{ temp }}°C</div>
+            <div class="city">{{ city }}</div>
+            <div class="time">{{ time }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
